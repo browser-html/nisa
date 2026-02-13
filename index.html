@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Nisa İçin 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to top, #f8c8dc, #ffd6e8);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+    color: #333;
+}
+
+#intro {
+    font-size: 28px;
+    margin-top: 60px;
+    color: #e75480;
+    height: 40px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.2);
+    max-width: 600px;
+    margin: 40px auto;
+    position: relative;
+    z-index: 2;
+    display: none;
+}
+
+h1 {
+    color: #e75480;
+}
+
+button {
+    background: #e75480;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+    margin-top: 20px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity:1;}
+    100% {transform: translateY(-100vh); opacity:0;}
+}
+
+.star {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity: 0.3;}
+    to {opacity: 1;}
+}
+
+img {
+    width: 200px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<div id="intro"></div>
+
+<div class="card" id="mainCard">
+    <h1>Canım Nisa 💖</h1>
+
+    <p>
+        O an düşünmeden konuştum...  
+        Ama seni kırmak hiç istemezdim.  
+        Sen benim için özelsin.
+    </p>
+
+    <!-- FOTOĞRAF BURAYA -->
+    <img src="https://i.imgur.com/8Km9tLL.jpg" alt="Biz">
+
+    <br>
+
+    <button onclick="yesClick()">Evet 💖</button>
+    <button id="noBtn" onmouseover="moveButton()">Hayır 😅</button>
+
+    <div id="message" class="hidden">
+        Bu sefer söz daha dikkatli olacağım.  
+        Benimle yeniden konuşur musun? ❤️
+    </div>
+</div>
+
+<script>
+
+const text = "Bu site Nisa için hazırlandı 💌";
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("intro").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 80);
+    } else {
+        document.getElementById("mainCard").style.display = "block";
+    }
+}
+
+typeWriter();
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 500);
+
+for(let i=0;i<50;i++){
+    let star = document.createElement("div");
+    star.classList.add("star");
+    star.style.left = Math.random()*100+"vw";
+    star.style.top = Math.random()*100+"vh";
+    document.body.appendChild(star);
+}
+
+function yesClick() {
+    document.getElementById("message").style.display = "block";
+    for(let i=0;i<30;i++){
+        setTimeout(createHeart, i*100);
+    }
+}
+
+function moveButton() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 80 + "vw";
+    btn.style.top = Math.random() * 80 + "vh";
+}
+
+</script>
+
+</body>
+</html>
